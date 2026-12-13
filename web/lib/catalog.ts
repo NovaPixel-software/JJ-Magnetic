@@ -90,12 +90,16 @@ function t(productId: string, shapeId: string, wmm: number, hmm = wmm): Template
  */
 const ROUND_CUT_ID = 'magnet-round-photo60.3-outer68.3';
 const SQUARE_CUT_ID = 'magnet-square-photo54.1-cut64.4';
+/** From 44MM ROUND 8 PIECES NEW1.psd (A4, 200 ppi): photo circle 44 mm inside a 54 mm cut circle, 3 across and 4 down. */
+const ROUND44_CUT_ID = 'magnet-round-photo44-cut54';
 /** Space between the photo edge and the cut outline, on every side, in mm. Measured from the two PSD files. */
 const RING_ROUND_MM = 4; // Photoshop: outer circle 538 px (68.3 mm), inner circle 475 px (60.3 mm), so (68.3 - 60.3) / 2
 const RING_SQUARE_MM = 5.15; // Photoshop: outer 507 px (64.4 mm), inner 426 px (54.1 mm), so (64.4 - 54.1) / 2; also used for the magnet rectangles
 /** Spacing between pieces, from the PSD layer positions (200 ppi). Round pieces nearly touch across; Square has wider gaps. */
 const SPACE_ROUND = { gapX: 0.44, gapY: 2.67, top: 3.7, margin: 1.5 };
 const SPACE_SQUARE = { gapX: 5.59, gapY: 4.53, top: 2.5, margin: 1.5 };
+/** 44 mm round: the PSD circles are 535/530 px apart across and 546/599/564 px down, so these are the averages (200 ppi). */
+const SPACE_ROUND44 = { gapX: 13.63, gapY: 18.35, top: 3.81, margin: 1.5 };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -146,6 +150,7 @@ const LEGACY_TEMPLATE_IDS: Record<string, string> = {
 export const TEMPLATES: Template[] = [
   // Fridge magnets: round first, then square
   cutTemplate(ROUND_CUT_ID, 'round', 60.3, 60.3, RING_ROUND_MM, SPACE_ROUND, '58 mm round · inner 60.3 mm · outer 68.3 mm'),
+  cutTemplate(ROUND44_CUT_ID, 'round', 44, 44, 5, SPACE_ROUND44, '44 mm round · photo 44 mm · cut 54 mm'),
   cutTemplate('magnet-round-50x50', 'round', 50, 50, RING_ROUND_MM, SPACE_ROUND),
   cutTemplate(SQUARE_CUT_ID, 'square', 54.1, 54.1, RING_SQUARE_MM, SPACE_SQUARE, 'Square · photo 54.1 mm · cut 64.4 mm'),
   cutTemplate('magnet-square-50x50', 'square', 50, 50, RING_SQUARE_MM, SPACE_SQUARE),
@@ -201,8 +206,8 @@ const LEGACY_PAPERS: Paper[] = [
 /** The shapes the Photo Shape dropdown offers, in order. */
 export const OFFERED_SHAPE_IDS = ['round', 'square', 'rect-landscape'];
 
-/** The template sizes offered for each shape: round 58 mm and square (both from the PSDs), and two rectangles. */
-const OFFERED_TEMPLATE_IDS = [ROUND_CUT_ID, SQUARE_CUT_ID, 'magnet-rect-landscape-63.5x88.9', 'magnet-rect-landscape-114.3x88.9'];
+/** The template sizes offered for each shape: round 58 mm, round 44 mm and square (both from the PSDs), and two rectangles. */
+const OFFERED_TEMPLATE_IDS = [ROUND_CUT_ID, ROUND44_CUT_ID, SQUARE_CUT_ID, 'magnet-rect-landscape-63.5x88.9', 'magnet-rect-landscape-114.3x88.9'];
 
 export const getProduct = (id: string) => PRODUCTS.find((p) => p.id === id) ?? LEGACY_PRODUCTS.find((p) => p.id === id);
 export const getShape = (id: string) => SHAPES.find((s) => s.id === id);
